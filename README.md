@@ -1,60 +1,189 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Projeto AutoStore - Sistema de Venda de Veículos (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema para gerenciamento de veículos, marcas, modelos, cores, com área administrativa e área pública
 
-## About Laravel
+------------------------------------------------------------------------
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📌 Tecnologias utilizadas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+-   **PHP 8.4**
+-   **Laravel**
+-   **MySQL**
+-   **Bootstrap**
+-   **Laravel Breeze (Autenticação)**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+------------------------------------------------------------------------
 
-## Learning Laravel
+## 📥 Clonar e instalar o projeto
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Siga os passos abaixo para rodar o projeto na sua máquina.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### **1. Clonar o repositório**
 
-## Laravel Sponsors
+``` bash
+git clone https://github.com/Crk-tech/Laravel_venda_veiculos.git
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Entrar no diretório:
 
-### Premium Partners
+``` bash
+cd Laravel_venda_veiculos
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+------------------------------------------------------------------------
 
-## Contributing
+### **2. Instalar dependências do PHP (Composer)**
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+``` bash
+composer install
+```
 
-## Code of Conduct
+💡 *O diretório `vendor/` não é enviado para o GitHub, então é
+obrigatório rodar esse comando.*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+------------------------------------------------------------------------
 
-## Security Vulnerabilities
+### **3. Criar o arquivo `.env`**
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+O Laravel não envia o `.env` para o GitHub (por segurança).
 
-## License
+Crie uma cópia do exemplo:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# Laravel_venda_veiculos" 
+``` bash
+cp .env.example .env
+```
+
+Ou no Windows:
+
+``` bash
+copy .env.example .env
+```
+
+------------------------------------------------------------------------
+
+### **4. Configurar o banco de dados**
+
+Edite o arquivo `.env` e configure:
+
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=vd_veiculos
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+------------------------------------------------------------------------
+
+### **5. Gerar a chave da aplicação**
+
+``` bash
+php artisan key:generate
+```
+
+------------------------------------------------------------------------
+
+### **6. Rodar as migrations**
+
+``` bash
+php artisan migrate
+```
+
+------------------------------------------------------------------------
+
+### **7. Criar um usuário admin**
+
+``` bash
+php artisan db:seed
+```
+
+------------------------------------------------------------------------
+
+### **8. Iniciar o servidor local**
+
+``` bash
+php artisan serve
+```
+
+O sistema ficará disponível em:
+
+    http://127.0.0.1:8000
+
+------------------------------------------------------------------------
+
+## 🔐 Login e acesso
+
+### 👤 Área Pública
+
+-   Página inicial com listagem de veículos
+-   Detalhes de veículo
+-   Cadastro de usuário
+-   Login
+-   Menu personalizado para usuário logado
+
+### 🛠 Área Administrativa
+
+Disponível somente para usuários com `is_admin = 1`.
+
+Acessar com usuário: admin@sitecarhub.com
+  
+Senha:admin@123
+
+    /admin
+
+------------------------------------------------------------------------
+
+## Imagens do projeto
+
+### Área pública
+
+<img width="1920" height="937" alt="img1" src="https://github.com/user-attachments/assets/d8e91b0a-b38e-44d4-b88c-6ce61254f076" />
+
+------------------------------------------------------------------------
+
+<img width="1917" height="940" alt="img2" src="https://github.com/user-attachments/assets/eb9adca7-2892-49c2-9e45-6d47d95c54af" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="938" alt="img3" src="https://github.com/user-attachments/assets/c72f035f-e977-4187-b09d-e56a7d1d5584" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="937" alt="img4" src="https://github.com/user-attachments/assets/34c8b2ed-69a3-459f-b92b-87e58a0aff36" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="937" alt="img5" src="https://github.com/user-attachments/assets/41937c25-c1ce-4e04-a91e-89e8ddc10767" />
+
+------------------------------------------------------------------------
+
+### Área administrativa
+
+<img width="1920" height="935" alt="img6" src="https://github.com/user-attachments/assets/38236bd4-321e-4fb7-aa0c-5f089e7a2bf6" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="937" alt="img7" src="https://github.com/user-attachments/assets/0ca94019-bcda-4be1-a174-5967a0bb0a91" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="937" alt="img8" src="https://github.com/user-attachments/assets/d7a5aea2-42e2-452a-968f-cb1820cc888f" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="935" alt="img9" src="https://github.com/user-attachments/assets/6af657a1-55f5-4483-8116-72b0f0940c98" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="941" alt="img10" src="https://github.com/user-attachments/assets/06b89bcc-6d02-4f8a-9f67-4b3c0e6d48a2" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="936" alt="img11" src="https://github.com/user-attachments/assets/54f87b29-e7ad-4465-b36a-8a26092f2eb8" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="937" alt="img12" src="https://github.com/user-attachments/assets/9f19a96b-3568-4350-aa16-d6fd54b81ac8" />
+
+------------------------------------------------------------------------
+
+<img width="1920" height="937" alt="img13" src="https://github.com/user-attachments/assets/863fcf48-f30a-4cfd-a789-9dd9cb5aacfe" />
